@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HySmartEarn — Live Price</title>
+  <style>
+    body { background: #000; color: #D4AF37; font-family: Arial, sans-serif; padding: 24px; }
+    .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(212,175,55,0.2); padding: 20px; border-radius: 12px; max-width: 480px; }
+    .symbol { font-size: 18px; color: #D4AF37; font-weight: 700; }
+    .price { font-size: 32px; color: #fff; margin-top: 8px; }
+    .timestamp { font-size: 12px; color: rgba(212,175,55,0.7); margin-top: 6px; }
+    button { background: #D4AF37; border: none; padding: 10px 14px; border-radius: 8px; font-weight:700; color:#000; cursor:pointer; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="symbol" id="symbol">--</div>
+    <div class="price" id="price">--</div>
+    <div class="timestamp" id="timestamp"></div>
+    <button id="refresh">Refresh</button>
+  </div>
+
+  <script>
+    async function fetchPrice() {
+      try {
+        const res = await fetch('/api/chainlink/price');
+        const data = await res.json();
+        if (data && data.success) {
+          document.getElementById('symbol').textContent = data.symbol || 'PRICE';
+          document.getElementById('price').textContent = (data.price !== undefined) ? data.price : data.raw;
+          const d = new Date((data.timestamp || Date.now()/1000) * 1000);
+          document.getElementById('timestamp').textContent = 'Updated: ' + d.toLocaleString();
+        } else {
+          document.getElementById('price').textContent = 'Error';
+          document.getElementById('timestamp').textContent = data.error || 'Failed to fetch';
+        }
+      } catch (e) {
+        document.getElementById('price').textContent = 'Error';
+        document.getElementById('timestamp').textContent = e.message;
+      }
+    }
+
+    document.getElementById('refresh').addEventListener('click', fetchPrice);
+    fetchPrice();
+    // Auto-refresh every 30s
+    setInterval(fetchPrice, 30000);
+  </script>
+</body>
+</html>

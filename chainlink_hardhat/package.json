@@ -1,0 +1,17 @@
+{
+  "name": "hy-smart-earn-chainlink",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy-local": "hardhat run --network localhost scripts/deploy_all.js",
+    "deploy": "hardhat run --network $NETWORK scripts/deploy_all.js"
+  },
+  "devDependencies": {
+    "hardhat": "^2.16.0",
+    "@nomiclabs/hardhat-ethers": "^2.2.0",
+    "ethers": "^6.10.0",
+    "@chainlink/contracts": "^1.6.1",
+    "dotenv": "^16.0.0"
+  }
+}

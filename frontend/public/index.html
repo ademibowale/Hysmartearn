@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HySmartEarn - User Dashboard</title>
+  </head>
+  <body>
+<div id="hys-splash" class="hys-splash"><div class="hys-logo"><img src="%PUBLIC_URL%/hys_logo.svg" alt="HySmartEarn logo" /></div></div>
+<script>
+window.addEventListener('load', function(){ setTimeout(function(){ var s=document.getElementById('hys-splash'); if(s){ s.style.transition='opacity 0.6s'; s.style.opacity=0; setTimeout(function(){ s.remove(); },700); } },3000); });
+</script>
+
+    <div id="root"></div>
+    <script src="../src/index.js"></script>
+  </body>
+</html>

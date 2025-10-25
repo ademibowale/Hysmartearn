@@ -1,0 +1,1 @@
+import React from 'react'; import { View, Text } from 'react-native'; export default function ProfileScreen(){ return (<View style={{flex:1,background:'#000',padding:20}}><Text style={{color:'#d4af37',fontSize:22,fontWeight:'700',marginBottom:12}}>Your Profile</Text><Text style={{color:'#fff'}}>Demo User</Text></View>); }

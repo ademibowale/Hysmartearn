@@ -1,0 +1,102 @@
+[
+  {
+    "partner": "1inch",
+    "displayName": "1inch",
+    "tasks": [
+      {
+        "id": "1inch_swap",
+        "title": "Swap on 1inch",
+        "description": "Perform a small swap using 1inch to learn DEX routing.",
+        "reward": "0.5 USDC",
+        "link": "https://app.1inch.io/"
+      },
+      {
+        "id": "1inch_pool",
+        "title": "Provide Liquidity (1inch)",
+        "description": "Provide liquidity to a 1inch pool.",
+        "reward": "1.0 USDC",
+        "link": "https://app.1inch.io/pool"
+      }
+    ]
+  },
+  {
+    "partner": "chainlink",
+    "displayName": "Chainlink",
+    "tasks": [
+      {
+        "id": "chainlink_watch",
+        "title": "Watch Chainlink Intro",
+        "description": "Watch Chainlink educational video.",
+        "reward": "0.8 USDC",
+        "link": "https://chain.link/education"
+      },
+      {
+        "id": "chainlink_testfeed",
+        "title": "Test a Chainlink Feed",
+        "description": "Interact with a testnet feed demo.",
+        "reward": "1.2 USDC",
+        "link": "https://docs.chain.link/docs/getting-started/"
+      }
+    ]
+  },
+  {
+    "partner": "compound",
+    "displayName": "Compound",
+    "tasks": [
+      {
+        "id": "compound_supply",
+        "title": "Supply to Compound",
+        "description": "Supply a small amount to Compound protocol to learn lending.",
+        "reward": "0.7 USDC",
+        "link": "https://app.compound.finance/"
+      },
+      {
+        "id": "compound_borrow",
+        "title": "Try Borrow on Compound",
+        "description": "Simulate a borrow transaction on Compound.",
+        "reward": "0.9 USDC",
+        "link": "https://app.compound.finance/"
+      }
+    ]
+  },
+  {
+    "partner": "yearn",
+    "displayName": "Yearn Finance",
+    "tasks": [
+      {
+        "id": "yearn_vault",
+        "title": "Deposit into Yearn Vault",
+        "description": "Deposit into a Yearn vault and learn about vault strategies.",
+        "reward": "1.5 USDC",
+        "link": "https://yearn.finance/"
+      },
+      {
+        "id": "yearn_learn",
+        "title": "Read Yearn Guide",
+        "description": "Read the Yearn documentation to learn about yield aggregation.",
+        "reward": "0.4 USDC",
+        "link": "https://docs.yearn.finance/"
+      }
+    ]
+  },
+  {
+    "partner": "questn",
+    "displayName": "QuestN",
+    "tasks": [
+      {
+        "id": "questn_campaign",
+        "title": "Complete QuestN Campaign",
+        "description": "Join a QuestN campaign and complete its tasks.",
+        "reward": "1.0 USDC",
+        "link": "https://questn.com/"
+      },
+      {
+        "id": "questn_learn",
+        "title": "Explore QuestN",
+        "description": "Explore QuestN tasks and rewards.",
+        "reward": "0.3 USDC",
+        "link": "https://questn.com/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "development": {
+    "dialect": "sqlite",
+    "storage": "backend/data/dev.sqlite"
+  },
+  "test": {
+    "dialect": "sqlite",
+    "storage": "backend/data/test.sqlite"
+  },
+  "production": {
+    "use_env_variable": "DATABASE_URL",
+    "dialect": "postgres"
+  }
+}

@@ -1,0 +1,5 @@
+
+<!doctype html><html><head><meta charset="utf-8"><title>Delivery Logs</title></head><body style="background:#000;color:#fff;font-family:Arial">
+<h2 style="color:#d4af37">Delivery Logs</h2><div id="list"></div><script>
+async function load(){ const r = await fetch('/api/admin/delivery-logs', { headers:{ 'x-admin-key': 'changeme' } }); const j = await r.json(); const l = document.getElementById('list'); l.innerHTML = j.logs.map(a=>`<div style="border:1px solid #222;padding:8px;margin:6px"><strong>${a.channel}</strong> ${a.target} - ${a.subject} - ${a.success ? 'OK' : 'FAIL'}<div>${a.details}</div><small>${new Date(a.createdAt).toLocaleString()}</small></div>`).join(''); } load();
+</script></body></html>

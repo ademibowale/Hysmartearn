@@ -1,0 +1,92 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>HySmartEarn Admin - Support Tickets</title>
+  <style>
+    body{background:#050507;color:#fff;font-family:Inter,Arial,Helvetica,sans-serif;margin:0;padding:20px}
+    header{display:flex;justify-content:space-between;align-items:center}
+    h1{margin:0 0 10px 0}
+    .toolbar{display:flex;gap:8px;align-items:center}
+    input.search{padding:8px;border-radius:6px;border:1px solid #222;background:#0b0b0b;color:#fff}
+    .card{background:linear-gradient(180deg,#0f0f10,#0b0b0b);border:1px solid #2b2b2b;padding:16px;margin-bottom:12px;border-radius:8px}
+    .btn{background:#d4af37;color:#000;padding:8px 12px;border:none;border-radius:6px;cursor:pointer}
+    .small{font-size:12px;color:#ccc}
+    .replybox{margin-top:8px}
+    .modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center}
+    .modal .panel{background:#0b0b0b;padding:20px;border-radius:8px;max-width:720px;width:100%}
+    .field{width:100%;padding:8px;margin-top:6px;border-radius:6px;border:1px solid #222;background:#fff;color:#000}
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>HySmartEarn Admin</h1>
+    <div class="small">Support Tickets Dashboard</div>
+  </div>
+  <div class="toolbar">
+    <input id="q" class="search" placeholder="Search by email, subject, status" oninput="loadTickets()" />
+    <button class="btn" onclick="refresh()">Refresh</button>
+  </div>
+</header>
+<main id="tickets" style="margin-top:18px"></main>
+
+<div id="modal" style="display:none" class="modal">
+  <div class="panel">
+    <h3 id="modalTitle">Reply</h3>
+    <div id="modalBody"></div>
+    <textarea id="replyText" class="field" rows="4" placeholder="Write reply..."></textarea>
+    <div style="margin-top:10px;text-align:right">
+      <button class="btn" onclick="sendReply()">Send Reply</button>
+      <button class="btn" style="background:#333;color:#fff" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API = '/api/support/tickets';
+  async function loadTickets(){
+    const q = document.getElementById('q').value.toLowerCase();
+    const resp = await fetch(API, { headers: { 'Authorization':'Bearer '+ (localStorage.getItem('adminKey')||'changeme') } });
+    if(!resp.ok){ document.getElementById('tickets').innerText='Failed to load tickets'; return; }
+    const data = await resp.json();
+    const tks = data.tickets || [];
+    const filtered = tks.filter(t=> (t.email||'').toLowerCase().includes(q) || (t.subject||'').toLowerCase().includes(q) || (t.status||'').toLowerCase().includes(q));
+    const out = filtered.map(t=>renderCard(t)).join('');
+    document.getElementById('tickets').innerHTML = out;
+  }
+  function renderCard(t){
+    const replies = (t.replies||[]).map(r=>`<div style="border-top:1px solid #222;padding-top:6px;margin-top:6px;"><b>${r.admin}</b>: ${r.reply}</div>`).join('');
+    return `<div class="card"><div style="display:flex;justify-content:space-between"><div><b>#${t.id} - ${t.subject}</b><div class="small">From: ${t.email} | Status: ${t.status}</div></div><div><button class="btn" onclick="openModal(${t.id})">Reply</button></div></div><p style="margin-top:10px">${t.message}</p><div>${replies}</div><div style='margin-top:8px;font-size:13px;color:#9f9f9f'>Ticket Email Sent: '+(t.emailSent?('Yes - '+(t.emailSentAt||'')):'No')+'</div></div>`;
+  }
+  function refresh(){ loadTickets(); }
+  function openModal(id){
+    const t = window._tickets.find(x=>x.id==id);
+    document.getElementById('modal').style.display='flex';
+    document.getElementById('modalTitle').innerText = 'Reply to #'+id;
+    document.getElementById('modalBody').innerHTML = `<div style="margin-bottom:8px"><b>From:</b> ${t.email}</div><div style="margin-bottom:8px"><b>Message:</b><div style="background:#0b0b0b;padding:8px;border-radius:6px;margin-top:6px">${t.message}</div><div style='margin-top:8px;font-size:13px;color:#9f9f9f'>Ticket Email Sent: '+(t.emailSent?('Yes - '+(t.emailSentAt||'')):'No')+'</div></div>`;
+    document.getElementById('replyText').value='';
+    document.getElementById('replyText').dataset.ticketId = id;
+  }
+  function closeModal(){ document.getElementById('modal').style.display='none'; }
+  async function sendReply(){
+    const id = document.getElementById('replyText').dataset.ticketId;
+    const v = document.getElementById('replyText').value;
+    await fetch('/api/support/reply', { method:'POST', headers: { 'Content-Type':'application/json','Authorization':'Bearer '+ (localStorage.getItem('adminKey')||'changeme') }, body: JSON.stringify({ ticketId: Number(id), reply: v, admin: 'admin', status: 'closed' }) });
+    closeModal();
+    loadTickets();
+  }
+  // initialize and poll
+  async function init(){
+    await loadTickets();
+    setInterval(loadTickets, 15000);
+    // cache tickets for modal usage
+    const resp = await fetch(API, { headers: { 'Authorization':'Bearer '+ (localStorage.getItem('adminKey')||'changeme') } });
+    const data = await resp.json();
+    window._tickets = data.tickets || [];
+  }
+  init();
+</script>
+</body>
+</html>

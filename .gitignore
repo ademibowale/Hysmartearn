@@ -1,0 +1,122 @@
+# ======================================
+# 🌐 FRONTEND (React / React Native / PWA)
+# ======================================
+node_modules/
+dist/
+build/
+out/
+.cache/
+.expo/
+.web-build/
+android/
+ios/
+expo/
+.expo-shared/
+*.expo
+*.apk
+*.aab
+
+# ======================================
+# 🧠 BACKEND (Node.js / Firebase / Express)
+# ======================================
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+firebase-debug.log
+firebase-debug.*
+functions/node_modules/
+functions/.cache/
+functions/.firebase/
+
+# Firebase Emulator / Appwrite / Cloud configs
+.firebaserc
+.appwrite/
+firebase.json
+
+# ======================================
+# 🧩 PROJECT FILES TO IGNORE
+# ======================================
+coverage/
+logs/
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+tmp/
+temp/
+*.pid
+
+# ======================================
+# 🧱 PLATFORM / OS / IDE
+# ======================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.iml
+*.sublime-project
+*.sublime-workspace
+
+# ======================================
+# 🖼️ MEDIA / ASSETS
+# ======================================
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.mp3
+*.wav
+*.ogg
+*.webm
+*.gif
+*.psd
+*.ai
+*.tiff
+*.ico
+*.apk
+*.ipa
+
+# ======================================
+# 🚀 BUILD & DEPLOYMENT OUTPUT
+# ======================================
+build/
+dist/
+server/dist/
+server/build/
+client/build/
+client/dist/
+functions/lib/
+functions/build/
+
+# ======================================
+# ⚙️ PACKAGE LOCKS (optional)
+# ======================================
+# Uncomment if you prefer ignoring lock files
+# package-lock.json
+# yarn.lock
+
+# ======================================
+# 🔒 SECURITY
+# ======================================
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+
+# ======================================
+# 🧪 TEST / COVERAGE
+# ======================================
+coverage/
+test-results/
+jest-test-results.json
+backend/config/serviceAccountKey.json
